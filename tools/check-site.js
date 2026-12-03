@@ -167,6 +167,20 @@ check('no employer names on any page, in JSON-LD or in site_pages', [
     ...(EMPLOYERS.test(JSON.stringify(raw.site_pages)) ? ['site_pages'] : [])
 ]);
 check('arcade stays with the blog in main.js', /mountArcade/.test(read('assets/js/main.js')) && exists('atoms/arcade/impl.js'));
+// +++===+++ 2026-12-03 Asia/Baku — Hasan Alizada — first paint: header icons and the blog block are static HTML, not drawn by main.js
+const iconLines = site.socials(data);
+check('header icons are static HTML on every page and match data/resume.json (run node tools/build.js if not)',
+    htmlPages.filter(p => exists(p) && !iconLines.every(l => read(p).includes(l))).map(p => p + ': icons missing or stale')
+        .concat(iconLines.length ? [] : ['no header icons in data/resume.json'])
+        .concat(htmlPages.filter(p => exists(p) && /social-links-loading/.test(read(p))).map(p => p + ': "Loading..." placeholder left')));
+check('main.js does not draw header icons', !/renderHeaderSocialLinks\(\)|socialPlatforms/.test(read('assets/js/main.js')));
+const blogBlock = (home.match(/<!-- GENERATED:blog BEGIN[^\n]*-->\n([\s\S]*?)<!-- GENERATED:blog END -->/) || [])[1] || '';
+const articleCount = (JSON.parse(read('articles/index.json')).articles || []).length;
+check('blog block on the home page is static and matches articles/index.json',
+    articleCount ? ((blogBlock.match(/class="article-card"/g) || []).length === articleCount ? [] : ['article count differs'])
+        : (/class="blog-arcade"/.test(blogBlock) && /class="blog-empty"/.test(blogBlock) ? [] : ['empty-blog line or arcade slot missing']));
+check('PDF generator is not loaded on page start', !/\['PDFGenerator', 'atoms\/pdf-generator/.test(read('assets/js/main.js'))
+    && /ensurePdfGenerator\(\)/.test(read('assets/js/main.js')));
 check('search console tag and file stay', home.includes('name="google-site-verification"') && exists('googlef59f83c169932802.html') && exists('CNAME'));
 
 // ---------- texts ----------

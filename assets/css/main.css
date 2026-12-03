@@ -854,6 +854,30 @@ a:hover {
     transition: fill 0.3s ease;
 }
 
+/* +++===+++ 2026-12-03 Asia/Baku — Hasan Alizada — Icon colours from the static HTML (tools/lib/site-pages.js socials sets
+   --social-color and --social-hover on each link); replaces the JS mouseenter/mouseleave handlers. XING: only the square changes colour */
+.social-link svg {
+    fill: var(--social-color, currentColor);
+}
+
+.social-link:hover svg,
+.social-link:focus-visible svg {
+    fill: var(--social-hover, var(--social-color, currentColor));
+}
+
+.social-link[data-platform="xing"] svg rect {
+    fill: var(--social-color);
+}
+
+.social-link[data-platform="xing"]:hover svg rect,
+.social-link[data-platform="xing"]:focus-visible svg rect {
+    fill: var(--social-hover);
+}
+
+.social-link[data-platform="xing"] svg path {
+    fill: white;
+}
+
 /* Remove any existing button styles */
 .social-link {
     background: transparent !important;

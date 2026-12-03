@@ -50,9 +50,11 @@ class ResumeDataLoader {
         this.isLoading = true;
 
         try {
-            // +++===+++ 2026-10-09 Asia/Baku — Hasan Alizada — Fetch from configurable sourceUrl, no-store to always get fresh data
+            // +++===+++ 2026-10-09 Asia/Baku — Hasan Alizada — Fetch from configurable sourceUrl, always fresh data
+            // +++===+++ 2026-12-03 Asia/Baku — Hasan Alizada — no-cache instead of no-store: the browser keeps its copy and only asks
+            // the server whether it changed (304, no body), so a repeat visit does not download the file again; data stays fresh after a deploy
             console.debug('[ResumeDataLoader] fetching', this.sourceUrl);
-            const response = await fetch(this.sourceUrl, {cache: 'no-store'});
+            const response = await fetch(this.sourceUrl, {cache: 'no-cache'});
             console.debug('[ResumeDataLoader] response status =', response.status);
 
             if (!response.ok) {

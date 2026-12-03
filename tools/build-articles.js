@@ -6,6 +6,8 @@
 //      by every robot without JS; main.js on it only fills header icons, footer year and the Resume button
 //   2) articles/index.json  — article list for the blog page, built from the front matter of all .md files
 //   3) sitemap.xml          — site root + site pages + every article
+//   4) index.html GENERATED:blog — article list on the home page (+++===+++ 2026-12-03 Asia/Baku — Hasan Alizada — was fetched
+//      by main.js at runtime); with no articles: a quiet line and the place where main.js mounts the arcade
 // Uses the project's own code: BlogRenderer (front matter parsing + Markdown rendering), local marked.js,
 // ResumeDataLoader.filterRenderable (name/headline from data/resume.json). Version (?v=) is read from index.html.
 //
@@ -25,6 +27,7 @@ global.marked = require(rel('assets/js/marked.min.js'));
 const BlogRenderer = require(rel('atoms/blog-renderer/impl.js'));
 const ResumeDataLoader = require(rel('atoms/resume-data-loader/impl.js'));
 const site = require('./lib/site-pages.js');
+const {fillBlocks} = require('./lib/generated-blocks.js');
 console.debug = () => {}; // silence atoms' debug logging in CLI output
 
 const renderer = new BlogRenderer({defaultAuthor: (JSON.parse(fs.readFileSync(rel('data/resume.json'), 'utf8')).personal_info || {}).name});
@@ -153,7 +156,9 @@ ${JSON.stringify(ld, null, 4).split('\n').map(l => '        ' + l).join('\n')}
 ${site.brand(resume).map(l => '                ' + l).join('\n')}
             </div>
             <div class="nav-center">
-                <div class="social-links"></div>
+                <div class="social-links">
+${site.socials(resume).map(l => '                    ' + l).join('\n')}
+                </div>
             </div>
             <div class="nav-links">
 ${site.nav(resume, 'blog').map(l => '                ' + l).join('\n')}
@@ -264,4 +269,12 @@ ${[urlEntry(`${SITE_URL}/`, pagesLastmod, 'monthly', '1.0'),
 `;
 fs.writeFileSync(sitemapPath, sitemap, 'utf8');
 log('written sitemap.xml:', (sitemap.match(/<loc>/g) || []).length, 'url(s)');
+
+// ---------- 4) article list on the home page ----------
+const blogLines = () => (list.length
+    ? [renderer.generateArticleLinks(list.map(a => ({...a}))).htmlLinks]
+    : ['<p class="blog-empty">No blog posts yet. Meanwhile, have a round of the architecture arcade.</p>',
+       '<div class="blog-arcade"></div>']);
+fs.writeFileSync(rel('index.html'), fillBlocks(fs.readFileSync(rel('index.html'), 'utf8'), {blog: blogLines}, 'index.html'));
+log('written index.html: blog block,', list.length, 'article(s)');
 log('done');

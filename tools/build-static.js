@@ -9,6 +9,7 @@
 //     brand  — name and headline in the header
 //     footer — copyright line (JS adds the current year at runtime), email, privacy and cookie settings links
 //     nav    — menu (Work and Services appear only when switched on, see tools/lib/site-pages.js)
+//     social — header icons: social links and email (+++===+++ 2026-12-03 Asia/Baku — Hasan Alizada — were drawn by main.js)
 // Everything else in these files is hand-written. Never edit inside the GENERATED blocks.
 //
 // Usage (from the repository root, after changing data/resume.json):
@@ -25,6 +26,7 @@ const log = (...a) => console.log('[build-static]', ...a);
 const ResumeDataLoader = require(rel('atoms/resume-data-loader/impl.js'));
 const SEOOptimizer = require(rel('atoms/seo-optimizer/impl.js'));
 const site = require('./lib/site-pages.js');
+const {fillBlocks} = require('./lib/generated-blocks.js');
 console.debug = () => {}; // silence atoms' debug logging in CLI output
 
 const raw = JSON.parse(fs.readFileSync(rel('data/resume.json'), 'utf8'));
@@ -74,20 +76,13 @@ const articleSeo = () => {
 
 const footer = () => site.footer(data);
 
+// +++===+++ 2026-12-03 Asia/Baku — Hasan Alizada — block filling moved to tools/lib/generated-blocks.js (shared with build-articles.js)
 const fill = (file, blocks) => {
-    let html = fs.readFileSync(rel(file), 'utf8');
-    for (const [name, lines] of Object.entries(blocks)) {
-        const re = new RegExp(`([ \\t]*)(<!-- GENERATED:${name} BEGIN[^\\n]*-->\\n)[\\s\\S]*?([ \\t]*<!-- GENERATED:${name} END -->)`);
-        const m = html.match(re);
-        if (!m) throw new Error(`${file}: GENERATED:${name} block not found`);
-        const indent = m[1];
-        const body = lines().map(l => l.split('\n').map((x, i) => (i ? x : indent + x)).join('\n')).join('\n');
-        html = html.replace(re, `${indent}$2${body}\n$3`);
-        log(`${file}: ${name} (${lines().length} item(s))`);
-    }
-    fs.writeFileSync(rel(file), html);
+    fs.writeFileSync(rel(file), fillBlocks(fs.readFileSync(rel(file), 'utf8'), blocks, file));
+    log(`${file}: ${Object.entries(blocks).map(([name, lines]) => `${name} (${lines().length})`).join(', ')}`);
 };
 
-fill('index.html', {seo: homeSeo, brand: () => site.brand(data, 'h1'), nav: () => site.nav(data, 'blog-home'), footer});
-fill('article.html', {seo: articleSeo, brand: () => site.brand(data), nav: () => site.nav(data, 'blog'), footer});
+const social = () => site.socials(data);
+fill('index.html', {seo: homeSeo, brand: () => site.brand(data, 'h1'), social, nav: () => site.nav(data, 'blog-home'), footer});
+fill('article.html', {seo: articleSeo, brand: () => site.brand(data), social, nav: () => site.nav(data, 'blog'), footer});
 log('done');

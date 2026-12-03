@@ -24,168 +24,8 @@ class App {
         this.currentSection = 'blog'; // Default section
     }
 
-    async renderHeaderSocialLinks() {
-        try {
-            // Load resume data
-            const result = await this.atoms.resumeDataLoader.loadResumeData();
-            if (!result.success) {
-                return;
-            }
-
-            const socialLinks = result.data.personal_info?.social_links || {};
-
-            // Find the header social links container
-            const socialLinksContainer = document.querySelector('.nav-center .social-links');
-            if (!socialLinksContainer) {
-                return;
-            }
-
-            // Clear existing hardcoded links
-            socialLinksContainer.innerHTML = '';
-
-            // Social platform configuration with SVG icons
-            const socialPlatforms = {
-                linkedin: {
-                    label: 'LinkedIn',
-                    color: '#0077b5',
-                    hoverColor: '#005885',
-                    icon: `<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>`
-                },
-                twitter: {
-                    label: 'Twitter',
-                    color: '#1da1f2',
-                    hoverColor: '#0d8bd9',
-                    icon: `<path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>`
-                },
-                github: {
-                    label: 'GitHub',
-                    color: '#333',
-                    hoverColor: '#000',
-                    icon: `<path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.374-12-12-12z"/>`
-                },
-                facebook: {
-                    label: 'Facebook',
-                    color: '#1877f2',
-                    hoverColor: '#166fe5',
-                    icon: `<path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>`
-                },
-                youtube: {
-                    label: 'YouTube',
-                    color: '#ff0000',
-                    hoverColor: '#cc0000',
-                    icon: `<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>`
-                },
-                instagram: {
-                    label: 'Instagram',
-                    color: '#e4405f',
-                    hoverColor: '#c13584',
-                    icon: `<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>`
-                },
-                xing: {
-                    label: 'XING',
-                    color: '#026466',
-                    hoverColor: '#014a4c',
-                    icon: `<rect width="24" height="24" rx="4" fill="#026466"/><g transform="translate(1,1)"><path fill="white" d="M13.741 0c-.34 0-.609.146-.768.432l-5.447 9.632a.708.708 0 0 0 0 .709l3.441 5.983c.158.286.419.437.754.437h3.264c.278 0 .479-.1.599-.295a.69.69 0 0 0-.018-.726l-3.374-5.861 5.384-9.482c.123-.211.125-.424.012-.62a.717.717 0 0 0-.625-.309H13.74zm-8.68 4.38c-.28 0-.482.101-.61.307a.64.64 0 0 0 .009.617l1.71 2.969-2.663 4.69c-.121.212-.123.426-.007.63.114.204.322.309.604.309h2.684c.337 0 .594-.15.76-.446l2.647-4.685-1.687-2.947c-.164-.287-.42-.444-.74-.444H5.06z"/></g>`
-                },
-                // +++===+++ 2026-10-09 Asia/Baku — Hasan Alizada — Email (envelope) icon in header, placed after social links
-                email: {
-                    label: 'Email',
-                    color: '#333',
-                    hoverColor: '#000',
-                    icon: `<path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/>`
-                }
-            };
-
-            // Helper function to normalize URLs
-            const normalizeUrl = (url, platform) => {
-                if (!url) return null;
-
-                const cleanUrl = String(url).trim();
-
-                // If already has protocol, return as is (+++===+++ 2026-10-09 Asia/Baku — Hasan Alizada — mailto: too)
-                if (/^(https?:\/\/|mailto:)/i.test(cleanUrl)) {
-                    return cleanUrl;
-                }
-
-                // Add https prefix for social platforms
-                return `https://${cleanUrl}`;
-            };
-
-            // +++===+++ 2026-10-09 Asia/Baku — Hasan Alizada — Email from personal_info.contact.email appended after socials
-            const email = result.data.personal_info?.contact?.email || '';
-            const headerEntries = [...Object.entries(socialLinks), ...(email ? [['email', `mailto:${email}`]] : [])];
-            console.debug('[App] header links =', headerEntries.map(([p]) => p));
-
-            // Generate dynamic social links
-            const socialLinksHtml = headerEntries
-                .filter(([platform, url]) => url && String(url).trim() !== '')
-                .map(([platform, url]) => {
-                    const config = socialPlatforms[platform];
-                    if (!config) {
-                        return null;
-                    }
-
-                    const normalizedUrl = normalizeUrl(url, platform);
-                    if (!normalizedUrl) return null;
-
-                    return `
-        <a href="${normalizedUrl}"
-           ${platform === 'email' ? '' : 'target="_blank" rel="noopener noreferrer"'}
-           class="social-link"
-           aria-label="${config.label}"
-           data-platform="${platform}">
-            <svg width="24" height="24" viewBox="0 0 24 24" style="fill: ${config.color};">
-                ${config.icon}
-            </svg>
-        </a>
-    `;
-                })
-                .filter(Boolean)
-                .join('');
-
-            // Insert dynamic social links
-            socialLinksContainer.innerHTML = socialLinksHtml;
-
-            // Add hover effects via JavaScript since we can't easily inject CSS
-            const socialLinkElements = socialLinksContainer.querySelectorAll('.social-link');
-            socialLinkElements.forEach(link => {
-                const platform = link.getAttribute('data-platform');
-                const config = socialPlatforms[platform];
-                if (!config) return;
-
-                const svg = link.querySelector('svg');
-                const originalColor = config.color;
-                const hoverColor = config.hoverColor;
-
-                link.addEventListener('mouseenter', () => {
-                    if (platform === 'xing') {
-                        // Special handling for XING - change the background rectangle color
-                        const rect = svg.querySelector('rect');
-                        if (rect) rect.setAttribute('fill', hoverColor);
-                    } else {
-                        svg.style.fill = hoverColor;
-                    }
-                    link.style.transform = 'translateY(-2px)';
-                    link.style.filter = 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2))';
-                });
-
-                link.addEventListener('mouseleave', () => {
-                    if (platform === 'xing') {
-                        // Special handling for XING - restore the background rectangle color
-                        const rect = svg.querySelector('rect');
-                        if (rect) rect.setAttribute('fill', originalColor);
-                    } else {
-                        svg.style.fill = originalColor;
-                    }
-                    link.style.transform = 'translateY(0)';
-                    link.style.filter = 'none';
-                });
-            });
-
-        } catch (error) {
-            console.error('Failed to render header social links:', error);
-        }
-    }
+    // +++===+++ 2026-12-03 Asia/Baku — Hasan Alizada — renderHeaderSocialLinks removed: header icons are static HTML from
+    // tools/build-static.js (tools/lib/site-pages.js socials), hover colour is CSS; nothing to draw at runtime
 
     /**
      * +++===+++ 2025-11-26 UTC — Hasan Alizada — Initialize with resume data first (single source of truth)
@@ -196,6 +36,9 @@ class App {
         }
 
         try {
+            // +++===+++ 2026-12-03 Asia/Baku — Hasan Alizada — atom scripts download in parallel with resume.json (were one after another)
+            const atomScripts = this.preloadAtomScripts();
+
             // +++===+++ STEP 1: Load resume data FIRST (single source of truth)
             const resumeResult = await this.loadResumeData();
             if (!resumeResult.success) {
@@ -204,6 +47,7 @@ class App {
             this.resumeData = resumeResult.data;
 
             // +++===+++ STEP 2: Initialize atomic modules with resume data
+            await atomScripts;
             await this.initializeAtoms(this.resumeData);
 
             // +++===+++ STEP 3: Update header/footer dynamically from resume data
@@ -233,9 +77,6 @@ class App {
                 // Handle initial route
                 this.handleInitialRoute();
             }
-
-            // Render header social links
-            await this.renderHeaderSocialLinks();
 
             // +++===+++ 2025-11-26 UTC — Hasan Alizada — Display enthusiastic console message
             this.displayConsoleWelcome();
@@ -316,15 +157,7 @@ class App {
                 this.atoms.resumeDataLoader = new ResumeDataLoader();
             }
 
-            // Load PDF generator atom
-            if (typeof PDFGenerator === 'undefined') {
-                await this.loadScript('atoms/pdf-generator/impl.js');
-                await this.waitForGlobal('PDFGenerator');
-            }
-            if (!this.atoms.pdfGenerator) {
-                // +++===+++ 2026-10-09 Asia/Baku — Hasan Alizada — Inject ResumeDataLoader (declared dependency)
-                this.atoms.pdfGenerator = new PDFGenerator(this.atoms.resumeDataLoader);
-            }
+            // +++===+++ 2026-12-03 Asia/Baku — Hasan Alizada — PDF generator atom is loaded on the first Resume click (ensurePdfGenerator)
 
             // Load blog renderer atom
             if (typeof BlogRenderer === 'undefined') {
@@ -1152,6 +985,18 @@ class App {
         const blogContentContainer = document.getElementById('blog-content');
         if (!blogContentContainer) return;
 
+        // +++===+++ 2026-12-03 Asia/Baku — Hasan Alizada — the list is static HTML (tools/build-articles.js, GENERATED:blog in index.html):
+        // only the arcade is mounted here; articles/index.json is fetched only when the block is empty (page built by an old script)
+        const arcadeSlot = blogContentContainer.querySelector('.blog-arcade');
+        if (arcadeSlot) {
+            await this.mountArcade(arcadeSlot);
+            return;
+        }
+        if (blogContentContainer.querySelector('.articles-list')) {
+            console.debug('[App] blog list is static, nothing to load');
+            return;
+        }
+
         try {
             const articlesResult = await this.atoms.blogRenderer.loadArticleList();
 
@@ -1345,6 +1190,7 @@ class App {
 
             // Use the generateAndDownload method which handles everything
             // +++===+++ 2026-10-09 Asia/Baku — Hasan Alizada — filename removed: PDFGenerator builds "<Name>_Resume.pdf" from resume data
+            await this.ensurePdfGenerator();
             const result = await this.atoms.pdfGenerator.generateAndDownload(null, {
                 margin: [5, 5, 5, 5],
                 image: {type: 'jpeg', quality: 0.95}
@@ -1447,6 +1293,42 @@ class App {
             console.error('[App] arcade failed to load:', error.message);
             container.remove();
         }
+    }
+
+    /**
+     * +++===+++ 2026-12-03 Asia/Baku — Hasan Alizada — Starts downloading the atoms the page needs, all at once.
+     * Atoms do not depend on each other at load time (dependencies are injected in initializeAtoms), so order does not matter.
+     * Never rejects: initializeAtoms loads any script that failed here and reports the error.
+     */
+    preloadAtomScripts() {
+        const needed = [
+            ['ResumeDataLoader', 'atoms/resume-data-loader/impl.js'],
+            ['BlogRenderer', 'atoms/blog-renderer/impl.js'],
+            ['SEOOptimizer', 'atoms/seo-optimizer/impl.js'],
+            ['UIComponents', 'atoms/ui-components/impl.js'],
+            ['NavigationHandler', 'atoms/navigation-handler/impl.js'],
+            // the arcade only when the static blog block has its slot (no articles yet)
+            ...(document.querySelector('#blog-content .blog-arcade') ? [['Arcade', 'atoms/arcade/impl.js']] : [])
+        ].filter(([name]) => typeof window[name] === 'undefined');
+        console.debug('[App] preloading atoms:', needed.map(([name]) => name));
+        return Promise.all(needed.map(([, src]) => this.loadScript(src).catch(error => {
+            console.error('[App] preload failed:', src, error && error.message);
+        })));
+    }
+
+    /**
+     * +++===+++ 2026-12-03 Asia/Baku — Hasan Alizada — PDF generator atom on demand (pdfmake itself is loaded by the atom when it builds a PDF)
+     */
+    async ensurePdfGenerator() {
+        if (typeof PDFGenerator === 'undefined') {
+            await this.loadScript('atoms/pdf-generator/impl.js');
+            await this.waitForGlobal('PDFGenerator');
+        }
+        if (!this.atoms.pdfGenerator) {
+            // +++===+++ 2026-10-09 Asia/Baku — Hasan Alizada — Inject ResumeDataLoader (declared dependency)
+            this.atoms.pdfGenerator = new PDFGenerator(this.atoms.resumeDataLoader);
+        }
+        return this.atoms.pdfGenerator;
     }
 
     loadScript(src) {
