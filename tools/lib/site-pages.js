@@ -141,14 +141,41 @@ const footer = (data) => {
 
 const listOf = (items) => `<ul class="page-list">${(items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
 
+// +++===+++ 2026-12-12 Asia/Baku — Hasan Alizada — "Certified" strip on Services, like the standards wall of a data centre:
+// badges grey until hover, each links to its verification page. Item: {name, issuer, verify, badge (image path) | label (text tile)}.
+// Badge images are copies of the Credly images, stored in assets/img/badges/ (no external requests). No items, no strip.
+const renderCredentials = (s) => {
+    const items = s.credentials || [];
+    if (!items.length) return '';
+    const tile = (c) => (c.badge
+        ? `<img src="${esc(c.badge)}" alt="${esc(c.name)}" width="120" height="120" loading="lazy">`
+        : `<span class="credential__label" aria-hidden="true">${esc(c.label || c.name)}</span>`);
+    const item = (c) => `<li class="credential">
+                        <a href="${esc(c.verify)}" target="_blank" rel="noopener" title="${esc(c.name)} — ${esc(c.issuer)}">
+                            ${tile(c)}
+                            <span class="credential__name">${esc(c.name)}</span>
+                            <span class="credential__verify">Verify ↗</span>
+                        </a>
+                    </li>`;
+    return `<section class="page-block page-credentials">
+                <h2>${esc(s.credentials_title || 'Certified')}</h2>
+                <ul class="credentials">
+                    ${items.map(item).join('\n                    ')}
+                </ul>
+                ${s.credentials_note ? `<p class="page-credentials__note">${esc(s.credentials_note)}</p>` : ''}
+            </section>`;
+};
+
 const renderServices = (data) => {
     const s = data.site_pages.services;
     const email = ((data.personal_info || {}).contact || {}).email;
-    const offers = (s.offers || []).map(o => `<section class="page-block">
+    // +++===+++ 2026-12-12 Asia/Baku — Hasan Alizada — each offer is a card like on Work: number, name, summary, "fit" in grey, ticks
+    const offers = (s.offers || []).map((o, i) => `<section class="page-block service-card">
+                <p class="service-card__number" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p>
                 <h2>${esc(o.name)}</h2>
-                <p class="page-block__summary">${esc(o.summary)}</p>
-                <p>${esc(o.fit)}</p>
-                ${listOf(o.includes)}
+                <p class="page-block__summary service-card__summary">${esc(o.summary)}</p>
+                <p class="service-card__fit">${esc(o.fit)}</p>
+                <ul class="service-card__list">${(o.includes || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
             </section>`).join('\n            ');
     return `<h1>${esc(s.title)}</h1>
             <p class="page-lead">${esc(s.manifesto)}</p>
@@ -161,6 +188,7 @@ const renderServices = (data) => {
                 <h2>${esc(s.not_do_title)}</h2>
                 ${listOf(s.not_do)}
             </section>
+            ${renderCredentials(s)}
             <section class="page-block page-cta">
                 <p>${esc(s.cta_text)}</p>
                 <a class="page-button" href="mailto:${esc(email)}?subject=${encodeURIComponent(s.cta_subject)}">${esc(s.cta_label)}</a>

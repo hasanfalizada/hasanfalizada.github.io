@@ -75,7 +75,9 @@
           "includes": [
             "Design, development and testing",
             "Deployment into production with monitoring and a rollback plan",
-            "Documentation and handover, so your team owns the result"
+            "Documentation and handover, so your team owns the result",
+            "Replace a paid subscription with your own system: you own the code",
+            "Automate one report or one internal process end to end"
           ]
         }
       ],
@@ -87,6 +89,17 @@
         "Large delivery teams. If you need fifteen people, you need a different kind of partner.",
         "Staff augmentation: supplying developers to work under your management."
       ],
+      "credentials_title": "Certified",
+      "credentials": [
+        {"name": "AWS Certified Solutions Architect – Associate", "issuer": "Amazon Web Services", "badge": "assets/img/badges/aws.png", "verify": "https://www.credly.com/badges/bc9879c7-74c2-495c-af43-c32cde0c997f"},
+        {"name": "TOGAF® Enterprise Architecture Practitioner", "issuer": "The Open Group", "badge": "assets/img/badges/togaf.png", "verify": "https://www.credly.com/badges/50e166eb-f4e8-4b28-9cc3-485da324a1d3"},
+        {"name": "Project Management Professional (PMP)®", "issuer": "Project Management Institute", "badge": "assets/img/badges/pmp.png", "verify": "https://www.credly.com/badges/2bf63b56-a54f-4a2c-8303-2fa4940a5930"},
+        {"name": "ITIL® Foundation", "issuer": "PeopleCert", "badge": "assets/img/badges/itil.png", "verify": "https://www.peoplecert.org/for-corporations/certificate-verification-service"},
+        {"name": "Oracle Database PL/SQL Developer Certified Professional", "issuer": "Oracle", "badge": "assets/img/badges/oracle.png", "verify": "https://www.credly.com/badges/707fb3ca-a5d4-435b-9142-30ad6e611dbf"},
+        {"name": "Oracle Certified Associate, Java SE 8 Programmer", "issuer": "Oracle", "badge": "assets/img/badges/java.png", "verify": "https://www.credly.com/badges/11e5c343-f77c-4e0f-80c0-1c0378a41579"},
+        {"name": "Oracle Database SQL Certified Expert", "issuer": "Oracle", "badge": "assets/img/badges/sql.png", "verify": "https://www.credly.com/badges/2be25256-a726-47c0-9f5b-d44ac688b90f"}
+      ],
+      "credentials_note": "Track record in banking, payments, telecom and the public sector. The methods carry over to any domain.",
       "cta_text": "Tell me briefly what you are building and what worries you. Pricing follows once I understand the scope.",
       "cta_label": "Discuss a project",
       "cta_subject": "Project inquiry"
