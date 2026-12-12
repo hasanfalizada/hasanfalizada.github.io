@@ -4,7 +4,7 @@
     "title": "AWS® SA, TOGAF® 10, PMP®, ITIL®, OCP® (Oracle PL/SQL)",
     "headline": "Enterprise & Solution Architect",
     "positioning": "I design and build large-scale systems end to end — from enterprise strategy and architecture to production code and delivery.",
-    "summary": "Enterprise and solution architect with a hands-on engineering background in banking, payments, telecom and the public sector. Takes initiatives from idea to production: concept and target architecture, technology and vendor choices, team setup, and architecture oversight through delivery. Built and led backend and card-processing engineering teams that delivered parts of a leading digital bank app (3M+ users), and defined architecture for a state-owned enterprise's digital transformation across 50+ systems and 10+ vendors. Currently provides regional technical advisory and solution architecture for banks across CEMEA.",
+    "summary": "Enterprise and solution architect with a hands-on engineering background in banking, payments, telecom and the public sector. Takes initiatives from idea to production: concept and target architecture, technology and vendor choices, team setup, and architecture oversight through delivery. Built and led backend and card-processing engineering teams that delivered parts of a leading digital bank app (3M+ users), and defined architecture for a state-owned enterprise's digital transformation across 50+ systems and 10+ vendors. Most recently provided regional technical advisory and solution architecture for banks across CEMEA.",
     "summary_linkedin": {
       "text": "I design and build large-scale systems end to end, from enterprise strategy and architecture to production code and delivery.\n\nMy background is engineering. I started in telecom and card processing, grew into leading backend and card-processing teams at Azerbaijan's largest private bank, and moved into architecture: the digital transformation programs of Azerbaijan's national railway, and today regional technical advisory for banks across CEMEA at Visa.\n\nWhat I do best:\n• Take an initiative from an idea to production: concept, target architecture, technology and vendor choices, team setup, delivery oversight\n• Design distributed, event-driven and integration-heavy systems for banking and payments\n• Align business strategy with technology: roadmaps, architecture principles, governance\n• Build and lead engineering teams that ship\n\nI choose languages and tools by what fits the problem, not by habit.\n\nDomains: banking, payments and card processing, telecom, public sector.\nCertifications: TOGAF Enterprise Architecture Practitioner, AWS Certified Solutions Architect – Associate, PMP, ITIL Foundation.",
       "to_render": false
@@ -501,23 +501,23 @@
         "text": "Baku, Azerbaijan",
         "to_render": false
       },
-      "period": "12/2025 – Present",
+      "period": "12/2025 – 12/2026",
       "company_description": {
         "text": "Visa Consulting & Analytics (VCA), Implementation Services: turning consulting recommendations into delivered solutions for banks and fintechs",
         "to_render": false
       },
       "achievements": [
         {
-          "text": "Regional technical advisor for banks and fintechs across CEMEA: shape solution concepts and target architecture for digital banking and payments initiatives"
+          "text": "Regional technical advisor for banks and fintechs across CEMEA: shaped solution concepts and target architecture for digital banking and payments initiatives"
         },
         {
-          "text": "Own initiatives end to end, from the initial idea through solution design, delivery planning and team staffing to implementation"
+          "text": "Owned initiatives end to end, from the initial idea through solution design, delivery planning and team staffing to implementation"
         },
         {
-          "text": "Provide architecture oversight during delivery: integration of Visa capabilities with client platforms (APIs, cloud, enterprise applications), technical risk and quality"
+          "text": "Provided architecture oversight during delivery: integration of Visa capabilities with client platforms (APIs, cloud, enterprise applications), technical risk and quality"
         },
         {
-          "text": "Translate technical complexity into decisions for executive and business stakeholders; coordinate architects, engineers and analysts across client and Visa teams",
+          "text": "Translated technical complexity into decisions for executive and business stakeholders; coordinated architects, engineers and analysts across client and Visa teams",
           "profiles": [
             "solution-architect",
             "enterprise-architect",
@@ -525,11 +525,11 @@
           ]
         },
         {
-          "text": "Lead implementation projects for banks in CEMEA end-to-end, from concept and architecture to delivery, building solutions from scratch with a cross-functional team",
+          "text": "Led implementation projects for banks in CEMEA end-to-end, from concept and architecture to delivery, building solutions from scratch with a cross-functional team",
           "to_render": false
         },
         {
-          "text": "Lead implementation of digital banking and payment transformations for banks in CEMEA.",
+          "text": "Led implementation of digital banking and payment transformations for banks in CEMEA.",
           "to_render": false
         }
       ],
@@ -1500,7 +1500,7 @@
       "personal_info": {
         "headline": "Solution Architect",
         "positioning": "I turn business problems into working systems: concept, architecture, integration and delivery oversight for complex, high-load platforms.",
-        "summary": "Solution architect with a hands-on engineering background in banking, payments, telecom and the public sector. Designs solutions from concept to production: target architecture, integration design, technology and vendor choices, and architecture oversight through delivery. Designed dozens of integrations with patterns from an enterprise service bus to asynchronous messaging, led the decomposition of a monolith into microservices for a leading digital bank app (3M+ users), and defined architecture for a state-owned enterprise landscape of 50+ systems and 10+ vendors. Currently the regional technical advisor and solution architect for bank implementations across CEMEA."
+        "summary": "Solution architect with a hands-on engineering background in banking, payments, telecom and the public sector. Designs solutions from concept to production: target architecture, integration design, technology and vendor choices, and architecture oversight through delivery. Designed dozens of integrations with patterns from an enterprise service bus to asynchronous messaging, led the decomposition of a monolith into microservices for a leading digital bank app (3M+ users), and defined architecture for a state-owned enterprise landscape of 50+ systems and 10+ vendors. Most recently the regional technical advisor and solution architect for bank implementations across CEMEA."
       },
       "technical_groups": [
         "architecture_design",
@@ -1520,7 +1520,7 @@
       "personal_info": {
         "headline": "Enterprise Architect",
         "positioning": "I align business strategy and technology: target architecture, roadmaps and governance that turn transformation plans into delivered systems.",
-        "summary": "TOGAF-certified enterprise architect with a hands-on engineering background in banking, payments, telecom and the public sector. At a state-owned enterprise turned the digital transformation roadmap into target architecture for multi-million IT programs across 50+ systems and 10+ vendors: business capability map, architecture review board, vendor selection and RFPs. Earlier built and led engineering teams in banking, so architecture decisions stay grounded in delivery. Currently provides regional technical advisory for banks across CEMEA."
+        "summary": "TOGAF-certified enterprise architect with a hands-on engineering background in banking, payments, telecom and the public sector. At a state-owned enterprise turned the digital transformation roadmap into target architecture for multi-million IT programs across 50+ systems and 10+ vendors: business capability map, architecture review board, vendor selection and RFPs. Earlier built and led engineering teams in banking, so architecture decisions stay grounded in delivery. Most recently provided regional technical advisory for banks across CEMEA."
       },
       "technical_groups": [
         "architecture_design",
@@ -1561,7 +1561,7 @@
         "headline": "Engineering Leader & Software Architect",
         "title": "PMP®, AWS® SA, TOGAF® 10, ITIL®, OCP® (Oracle PL/SQL)",
         "positioning": "I build and lead engineering teams that deliver large-scale systems, from architecture and code to production.",
-        "summary": "Engineering leader and software architect in payments, banking, telecom and the public sector. Led a backend chapter of 12 engineers across 3 squads through their tech leads, with full people management (hiring, performance reviews, career growth) and engineering practices from Scrum and CI/CD to code review, testing, release management, delivery metrics and capacity planning. The chapter decomposed a Java + Oracle PL/SQL monolith into event-driven microservices for a leading digital bank app (3M+ users). Later set the architecture for 50+ systems delivered by 10+ vendors, including international teams, at a state-owned enterprise; now leads bank implementations across CEMEA from idea to delivery."
+        "summary": "Engineering leader and software architect in payments, banking, telecom and the public sector. Led a backend chapter of 12 engineers across 3 squads through their tech leads, with full people management (hiring, performance reviews, career growth) and engineering practices from Scrum and CI/CD to code review, testing, release management, delivery metrics and capacity planning. The chapter decomposed a Java + Oracle PL/SQL monolith into event-driven microservices for a leading digital bank app (3M+ users). Later set the architecture for 50+ systems delivered by 10+ vendors, including international teams, at a state-owned enterprise; most recently led bank implementations across CEMEA from idea to delivery."
       },
       "technical_groups": [
         "engineering_practices",
